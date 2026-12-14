@@ -18,8 +18,7 @@ export default function Heading({as: As, id, ...props}: Props): ReactNode {
   const brokenLinks = useBrokenLinks();
   const anchorTargetClassName = useAnchorTargetClassName(id);
 
-  // H1 headings do not need an id because they don't appear in the TOC.
-  if (As === 'h1' || !id) {
+  if (!id) {
     return <As {...props} id={undefined} />;
   }
 

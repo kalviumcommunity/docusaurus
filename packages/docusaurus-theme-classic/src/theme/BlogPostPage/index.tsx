@@ -7,6 +7,7 @@
 
 import type {ReactNode} from 'react';
 import {HtmlClassNameProvider, ThemeClassNames} from '@docusaurus/theme-common';
+import {useHasTOCItems} from '@docusaurus/theme-common/internal';
 import {
   BlogPostProvider,
   useBlogPost,
@@ -35,11 +36,16 @@ function BlogPostPageContent({
     toc_min_heading_level: tocMinHeadingLevel,
     toc_max_heading_level: tocMaxHeadingLevel,
   } = frontMatter;
+  const hasTOC = useHasTOCItems({
+    toc,
+    minHeadingLevel: tocMinHeadingLevel,
+    maxHeadingLevel: tocMaxHeadingLevel,
+  });
   return (
     <BlogLayout
       sidebar={sidebar}
       toc={
-        !hideTableOfContents && toc.length > 0 ? (
+        !hideTableOfContents && hasTOC ? (
           <TOC
             toc={toc}
             minHeadingLevel={tocMinHeadingLevel}

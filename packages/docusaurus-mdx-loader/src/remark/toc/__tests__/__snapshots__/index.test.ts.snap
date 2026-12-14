@@ -157,7 +157,11 @@ export default function MDXContent(props = {}) {
 
 exports[`toc remark plugin > handles empty headings 1`] = `
 "import {Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs} from "react/jsx-runtime";
-export const toc = [];
+export const toc = [{
+  "value": "Ignore this",
+  "id": "ignore-this",
+  "level": 1
+}];
 function _createMdxContent(props) {
   const _components = {
     h1: "h1",
@@ -447,6 +451,10 @@ import Partial2, {toc as __tocPartial2} from './_partial2.md';
 import UnusedPartialImport from './_partial3.md';
 import DoesNotExist, {toc as __tocDoesNotExist} from './_doesNotExist.md';
 export const toc = [{
+  "value": "Index",
+  "id": "index",
+  "level": 1
+}, {
   "value": "Index section 1",
   "id": "index-section-1",
   "level": 2
@@ -527,7 +535,11 @@ export default function MDXContent(props = {}) {
 exports[`toc remark plugin > works with partial imported after its usage 1`] = `
 "import {Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs} from "react/jsx-runtime";
 import Partial, {toc as __tocPartial} from './_partial.md';
-export const toc = [...__tocPartial];
+export const toc = [{
+  "value": "Partial used before import",
+  "id": "partial-used-before-import",
+  "level": 1
+}, ...__tocPartial];
 function _createMdxContent(props) {
   const _components = {
     h1: "h1",

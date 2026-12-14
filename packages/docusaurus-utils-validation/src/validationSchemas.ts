@@ -126,11 +126,11 @@ export const FrontMatterTOCHeadingLevels = {
   toc_min_heading_level: JoiFrontMatter.number().when('toc_max_heading_level', {
     is: JoiFrontMatter.exist(),
     then: JoiFrontMatter.number()
-      .min(2)
+      .min(1)
       .max(JoiFrontMatter.ref('toc_max_heading_level')),
-    otherwise: JoiFrontMatter.number().min(2).max(6),
+    otherwise: JoiFrontMatter.number().min(1).max(6),
   }),
-  toc_max_heading_level: JoiFrontMatter.number().min(2).max(6),
+  toc_max_heading_level: JoiFrontMatter.number().min(1).max(6),
 };
 
 export type ContentVisibility = {

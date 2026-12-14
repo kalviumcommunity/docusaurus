@@ -12,6 +12,7 @@ import {
   HtmlClassNameProvider,
   ThemeClassNames,
 } from '@docusaurus/theme-common';
+import {useHasTOCItems} from '@docusaurus/theme-common/internal';
 import Layout from '@theme/Layout';
 import MDXContent from '@theme/MDXContent';
 import TOC from '@theme/TOC';
@@ -40,6 +41,11 @@ export default function MDXPage(props: Props): ReactNode {
   const image = assets.image ?? frontMatter.image;
 
   const canDisplayEditMetaRow = !!(editUrl || lastUpdatedAt || lastUpdatedBy);
+  const hasTOC = useHasTOCItems({
+    toc: MDXPageContent.toc,
+    minHeadingLevel: frontMatter.toc_min_heading_level,
+    maxHeadingLevel: frontMatter.toc_max_heading_level,
+  });
 
   return (
     <HtmlClassNameProvider
@@ -72,7 +78,7 @@ export default function MDXPage(props: Props): ReactNode {
                 />
               )}
             </div>
-            {!hideTableOfContents && MDXPageContent.toc.length > 0 && (
+            {!hideTableOfContents && hasTOC && (
               <div className="col col--2">
                 <TOC
                   toc={MDXPageContent.toc}

@@ -6,6 +6,7 @@
  */
 
 import {useMemo} from 'react';
+import {useThemeConfig} from './useThemeConfig';
 import type {TOCItem} from '@docusaurus/mdx-loader';
 
 export type TOCTreeNode = {
@@ -26,13 +27,13 @@ function treeifyTOC(flatTOC: readonly TOCItem[]): TOCTreeNode[] {
   // parent. Each entry <i> is the last index of the `headings` array at heading
   // level <i>. We will modify these indices as we iterate through all headings.
   // e.g. if an ### H3 was last seen at index 2, then prevIndexForLevel[3] === 2
-  // indices 0 and 1 will remain unused.
+  // index 0 will remain unused.
   const prevIndexForLevel = Array<number>(7).fill(-1);
 
   headings.forEach((curr, currIndex) => {
     // Take the last seen index for each ancestor level. the highest index will
     // be the direct ancestor of the current heading.
-    const ancestorLevelIndexes = prevIndexForLevel.slice(2, curr.level);
+    const ancestorLevelIndexes = prevIndexForLevel.slice(1, curr.level);
     curr.parentIndex = Math.max(...ancestorLevelIndexes);
     // Mark that curr.level was last seen at the current index.
     prevIndexForLevel[curr.level] = currIndex;
@@ -106,6 +107,48 @@ export function useFilteredAndTreeifiedTOC({
 }): readonly TOCTreeNode[] {
   return useMemo(
     () => filterTOC({toc: treeifyTOC(toc), minHeadingLevel, maxHeadingLevel}),
+    [toc, minHeadingLevel, maxHeadingLevel],
+  );
+}
+
+/**
+ * Returns whether at least one TOC item falls within the heading level bounds.
+ */
+export function hasTOCItems({
+  toc,
+  minHeadingLevel,
+  maxHeadingLevel,
+}: {
+  toc: readonly TOCItem[];
+  minHeadingLevel: number;
+  maxHeadingLevel: number;
+}): boolean {
+  return toc.some(
+    (item) => item.level >= minHeadingLevel && item.level <= maxHeadingLevel,
+  );
+}
+
+/**
+ * Returns whether at least one TOC item falls within the configured heading
+ * level bounds, so page layouts can skip rendering an empty TOC container.
+ */
+export function useHasTOCItems({
+  toc,
+  minHeadingLevel: minHeadingLevelOption,
+  maxHeadingLevel: maxHeadingLevelOption,
+}: {
+  toc: readonly TOCItem[];
+  minHeadingLevel?: number;
+  maxHeadingLevel?: number;
+}): boolean {
+  const {tableOfContents} = useThemeConfig();
+  const minHeadingLevel =
+    minHeadingLevelOption ?? tableOfContents.minHeadingLevel;
+  const maxHeadingLevel =
+    maxHeadingLevelOption ?? tableOfContents.maxHeadingLevel;
+
+  return useMemo(
+    () => hasTOCItems({toc, minHeadingLevel, maxHeadingLevel}),
     [toc, minHeadingLevel, maxHeadingLevel],
   );
 }

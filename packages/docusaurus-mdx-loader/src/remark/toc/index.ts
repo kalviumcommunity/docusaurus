@@ -108,8 +108,7 @@ function collectTOCItems({
   // Visit Markdown headings
   function visitHeading(node: Heading) {
     const value = toString(node);
-    // depth:1 headings are titles and not included in the TOC
-    if (!value || node.depth < 2) {
+    if (!value) {
       return;
     }
     tocItems.push({
