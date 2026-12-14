@@ -752,14 +752,27 @@ describe('themeConfig', () => {
       );
     });
 
-    it('rejects min 1', () => {
+    it('accepts min 1', () => {
       const tableOfContents = {
         minHeadingLevel: 1,
+      };
+      expect(testValidateThemeConfig({tableOfContents})).toEqual({
+        ...DEFAULT_CONFIG,
+        tableOfContents: {
+          minHeadingLevel: 1,
+          maxHeadingLevel: DEFAULT_CONFIG.tableOfContents.maxHeadingLevel,
+        },
+      });
+    });
+
+    it('rejects min 0', () => {
+      const tableOfContents = {
+        minHeadingLevel: 0,
       };
       expect(() =>
         testValidateThemeConfig({tableOfContents}),
       ).toThrowErrorMatchingInlineSnapshot(
-        `[ValidationError: "tableOfContents.minHeadingLevel" must be greater than or equal to 2]`,
+        `[ValidationError: "tableOfContents.minHeadingLevel" must be greater than or equal to 1]`,
       );
     });
 
@@ -774,14 +787,28 @@ describe('themeConfig', () => {
       );
     });
 
-    it('rejects max 1', () => {
+    it('accepts max 1 with min 1', () => {
       const tableOfContents = {
+        minHeadingLevel: 1,
         maxHeadingLevel: 1,
+      };
+      expect(testValidateThemeConfig({tableOfContents})).toEqual({
+        ...DEFAULT_CONFIG,
+        tableOfContents: {
+          minHeadingLevel: 1,
+          maxHeadingLevel: 1,
+        },
+      });
+    });
+
+    it('rejects max 0', () => {
+      const tableOfContents = {
+        maxHeadingLevel: 0,
       };
       expect(() =>
         testValidateThemeConfig({tableOfContents}),
       ).toThrowErrorMatchingInlineSnapshot(
-        `[ValidationError: "tableOfContents.maxHeadingLevel" must be greater than or equal to 2]`,
+        `[ValidationError: "tableOfContents.maxHeadingLevel" must be greater than or equal to 1]`,
       );
     });
 

@@ -8,6 +8,7 @@
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
 import {useWindowSize} from '@docusaurus/theme-common';
+import {useHasTOCItems} from '@docusaurus/theme-common/internal';
 import {useDoc} from '@docusaurus/plugin-content-docs/client';
 import DocItemPaginator from '@theme/DocItem/Paginator';
 import DocVersionBanner from '@theme/DocVersionBanner';
@@ -30,7 +31,12 @@ function useDocTOC() {
   const windowSize = useWindowSize();
 
   const hidden = frontMatter.hide_table_of_contents;
-  const canRender = !hidden && toc.length > 0;
+  const hasTOC = useHasTOCItems({
+    toc,
+    minHeadingLevel: frontMatter.toc_min_heading_level,
+    maxHeadingLevel: frontMatter.toc_max_heading_level,
+  });
+  const canRender = !hidden && hasTOC;
 
   const mobile = canRender ? <DocItemTOCMobile /> : undefined;
 

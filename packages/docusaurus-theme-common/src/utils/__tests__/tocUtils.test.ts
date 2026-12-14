@@ -7,7 +7,7 @@
 // @vitest-environment jsdom
 import {describe, expect, it} from 'vitest';
 import {renderHook} from '@testing-library/react';
-import {useFilteredAndTreeifiedTOC} from '../tocUtils';
+import {hasTOCItems, useFilteredAndTreeifiedTOC} from '../tocUtils';
 import type {TOCItem} from '@docusaurus/mdx-loader';
 
 const mockTOC: TOCItem[] = [
@@ -248,5 +248,77 @@ describe('useFilteredAndTreeifiedTOC', () => {
         children: [],
       },
     ]);
+  });
+
+  it('supports level 1 headings and treeifies children beneath them', () => {
+    const toc: TOCItem[] = [
+      {id: 'part-1', level: 1, value: 'Part 1'},
+      {id: 'part-1a', level: 2, value: 'Part 1a'},
+      {id: 'part-1b', level: 2, value: 'Part 1b'},
+      {id: 'part-2', level: 1, value: 'Part 2'},
+      {id: 'part-2a', level: 2, value: 'Part 2a'},
+    ];
+
+    expect(
+      renderHook(() =>
+        useFilteredAndTreeifiedTOC({
+          toc,
+          minHeadingLevel: 1,
+          maxHeadingLevel: 3,
+        }),
+      ).result.current,
+    ).toEqual([
+      {
+        id: 'part-1',
+        level: 1,
+        value: 'Part 1',
+        children: [
+          {id: 'part-1a', level: 2, value: 'Part 1a', children: []},
+          {id: 'part-1b', level: 2, value: 'Part 1b', children: []},
+        ],
+      },
+      {
+        id: 'part-2',
+        level: 1,
+        value: 'Part 2',
+        children: [{id: 'part-2a', level: 2, value: 'Part 2a', children: []}],
+      },
+    ]);
+
+    expect(
+      renderHook(() =>
+        useFilteredAndTreeifiedTOC({
+          toc,
+          minHeadingLevel: 2,
+          maxHeadingLevel: 3,
+        }),
+      ).result.current,
+    ).toEqual([
+      {id: 'part-1a', level: 2, value: 'Part 1a', children: []},
+      {id: 'part-1b', level: 2, value: 'Part 1b', children: []},
+      {id: 'part-2a', level: 2, value: 'Part 2a', children: []},
+    ]);
+  });
+});
+
+describe('hasTOCItems', () => {
+  const toc: TOCItem[] = [
+    {id: 'title', level: 1, value: 'Title'},
+    {id: 'details', level: 4, value: 'Details'},
+  ];
+
+  it('returns false when no items fall within heading bounds', () => {
+    expect(hasTOCItems({toc, minHeadingLevel: 2, maxHeadingLevel: 3})).toBe(
+      false,
+    );
+  });
+
+  it('returns true when at least one item falls within heading bounds', () => {
+    expect(hasTOCItems({toc, minHeadingLevel: 1, maxHeadingLevel: 3})).toBe(
+      true,
+    );
+    expect(hasTOCItems({toc, minHeadingLevel: 2, maxHeadingLevel: 4})).toBe(
+      true,
+    );
   });
 });

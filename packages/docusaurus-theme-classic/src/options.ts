@@ -423,14 +423,14 @@ export const ThemeConfigSchema = Joi.object<ThemeConfig>({
         is: Joi.exist(),
         then: Joi.number()
           .integer()
-          .min(2)
+          .min(1)
           .max(6)
           .max(Joi.ref('maxHeadingLevel')),
-        otherwise: Joi.number().integer().min(2).max(6),
+        otherwise: Joi.number().integer().min(1).max(6),
       }),
     maxHeadingLevel: Joi.number()
       .integer()
-      .min(2)
+      .min(1)
       .max(6)
       .default(DEFAULT_CONFIG.tableOfContents.maxHeadingLevel),
   }).default(DEFAULT_CONFIG.tableOfContents),

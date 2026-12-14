@@ -57,7 +57,11 @@ export {useLocalPathname} from './utils/useLocalPathname';
 
 export {useQueryStringValue} from './utils/historyUtils';
 
-export {useFilteredAndTreeifiedTOC, type TOCTreeNode} from './utils/tocUtils';
+export {
+  useFilteredAndTreeifiedTOC,
+  useHasTOCItems,
+  type TOCTreeNode,
+} from './utils/tocUtils';
 
 export {
   ScrollControllerProvider,

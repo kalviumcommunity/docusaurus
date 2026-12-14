@@ -302,6 +302,7 @@ describe('toc_min_heading_level', () => {
     validFrontMatters: [
       {},
       {toc_min_heading_level: undefined},
+      {toc_min_heading_level: 1},
       {toc_min_heading_level: 2},
       {toc_min_heading_level: 3},
       {toc_min_heading_level: 4},
@@ -313,8 +314,8 @@ describe('toc_min_heading_level', () => {
     ],
     invalidFrontMatters: [
       [
-        {toc_min_heading_level: 1},
-        '"toc_min_heading_level" must be greater than or equal to 2',
+        {toc_min_heading_level: 0},
+        '"toc_min_heading_level" must be greater than or equal to 1',
       ],
       [
         {toc_min_heading_level: 7},
@@ -338,6 +339,7 @@ describe('toc_max_heading_level', () => {
     validFrontMatters: [
       {},
       {toc_max_heading_level: undefined},
+      {toc_max_heading_level: 1},
       {toc_max_heading_level: 2},
       {toc_max_heading_level: 3},
       {toc_max_heading_level: 4},
@@ -349,8 +351,8 @@ describe('toc_max_heading_level', () => {
     ],
     invalidFrontMatters: [
       [
-        {toc_max_heading_level: 1},
-        '"toc_max_heading_level" must be greater than or equal to 2',
+        {toc_max_heading_level: 0},
+        '"toc_max_heading_level" must be greater than or equal to 1',
       ],
       [
         {toc_max_heading_level: 7},
@@ -374,6 +376,8 @@ describe('toc min/max consistency', () => {
     validFrontMatters: [
       {},
       {toc_min_heading_level: undefined, toc_max_heading_level: undefined},
+      {toc_min_heading_level: 1, toc_max_heading_level: 1},
+      {toc_min_heading_level: 1, toc_max_heading_level: 3},
       {toc_min_heading_level: 2, toc_max_heading_level: 2},
       {toc_min_heading_level: 2, toc_max_heading_level: 6},
       {toc_min_heading_level: 2, toc_max_heading_level: 3},
